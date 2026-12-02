@@ -310,6 +310,7 @@
         border-radius:10px;padding:1rem 1.1rem;font-size:.95rem;
       }
       .form-ok.show{display:block}
+      .btn[disabled]{opacity:.45;cursor:not-allowed}
 
       /* ---------- Footer ---------- */
       footer{background:var(--dark);color:var(--paper);border-top:1px solid var(--line-light);padding:3.2rem 0 2rem}
@@ -1085,6 +1086,10 @@
                 <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" required placeholder="33 0000 0000" />
               </div>
               <div class="field">
+                <label for="f-correo">Correo electrónico *</label>
+                <input id="f-correo" name="correo" type="email" autocomplete="email" required placeholder="su@correo.com" />
+              </div>
+              <div class="field">
                 <label for="f-servicio">Servicio</label>
                 <select id="f-servicio" name="servicio">
                   <option>Construcción de naves industriales</option>
@@ -1248,15 +1253,53 @@
             nombre: document.getElementById('f-nombre').value.trim(),
             empresa: document.getElementById('f-empresa').value.trim(),
             telefono: document.getElementById('f-telefono').value.trim(),
+            correo: document.getElementById('f-correo').value.trim(),
             servicio: select.value,
             mensaje: document.getElementById('f-mensaje').value.trim()
           };
         }
+        function phoneDigits(t){
+          var digs = (t || '').replace(/\D/g, '');
+          if (digs.length === 13 && digs.indexOf('521') === 0) digs = digs.slice(3);
+          else if (digs.length === 12 && digs.indexOf('52') === 0) digs = digs.slice(2);
+          return digs;
+        }
+        function phoneOk(t){
+          var digs = phoneDigits(t);
+          if (!/^[2-9]\d{9}$/.test(digs)) return false;
+          if (/^(\d)\1{9}$/.test(digs)) return false;
+          return true;
+        }
+        function mailOk(m){
+          if (!m || m.length > 254 || /\s/.test(m)) return false;
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) return false;
+          if (m.indexOf('..') !== -1) return false;
+          var dom = m.split('@')[1];
+          if (!dom || dom.charAt(0) === '.' || dom.charAt(dom.length - 1) === '.') return false;
+          if (!/\.[A-Za-z]{2,}$/.test(dom)) return false;
+          return true;
+        }
+        function checkData(d){
+          var bad = [];
+          if (!d.nombre || d.nombre.length < 2) bad.push(['f-nombre', 'su nombre']);
+          if (!phoneOk(d.telefono)) bad.push(['f-telefono', 'un teléfono o WhatsApp válido de 10 dígitos']);
+          if (!mailOk(d.correo)) bad.push(['f-correo', 'un correo electrónico válido']);
+          return bad;
+        }
+        function markBad(bad){
+          ['f-nombre', 'f-telefono', 'f-correo'].forEach(function(id){
+            document.getElementById(id).style.borderColor = '';
+          });
+          bad.forEach(function(b){ document.getElementById(b[0]).style.borderColor = '#c0392b'; });
+        }
         function valid(d){
-          if (!d.nombre || !d.telefono) {
+          var bad = checkData(d);
+          markBad(bad);
+          if (bad.length) {
             okBox.className = 'form-ok show';
             okBox.style.background = '#4a2323'; okBox.style.borderColor = '#7c3a3a'; okBox.style.color = '#F3D3D3';
-            okBox.textContent = 'Faltan datos: escriba su nombre y un teléfono o WhatsApp para poder responderle.';
+            okBox.textContent = 'Revise los datos: falta ' + bad.map(function(b){ return b[1]; }).join(', ') + '. Sin esos datos no se puede enviar la solicitud.';
+            document.getElementById(bad[0][0]).focus();
             return false;
           }
           return true;
@@ -1266,6 +1309,7 @@
             'Nombre: ' + d.nombre];
           if (d.empresa) lines.push('Empresa: ' + d.empresa);
           lines.push('Teléfono: ' + d.telefono);
+          lines.push('Correo: ' + d.correo);
           lines.push('Servicio: ' + d.servicio);
           if (d.mensaje) lines.push('Sobre mi nave: ' + d.mensaje);
           return lines.join('\n');
@@ -1285,6 +1329,16 @@
           var subject = 'Cotización proyectos mbk — ' + d.servicio;
           window.location.href = 'mailto:info@proyectosmbk.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message(d));
         });
+        var waBtn = form.querySelector('button[type="submit"]');
+        var mailBtnEl = document.getElementById('mailBtn');
+        function refreshSend(){
+          var okAll = checkData(formData()).length === 0;
+          waBtn.disabled = !okAll;
+          mailBtnEl.disabled = !okAll;
+        }
+        form.addEventListener('input', refreshSend);
+        form.addEventListener('change', refreshSend);
+        refreshSend();
 
         /* Nave 3D que se arma al hacer scroll, tipo lámina: nivelación del terreno -> plataforma -> esqueleto de acero -> muros -> cubierta -> terminada */
         var buildScroll = document.getElementById('buildScroll');
