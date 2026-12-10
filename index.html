@@ -311,6 +311,17 @@
       }
       .form-ok.show{display:block}
 
+      /* Cotizador por servicio (integrado 2026-12-10) */
+      .q-hint{font-size:.86rem;color:#C9C5B6;margin:0;line-height:1.4}
+      .q-hint b{color:#F0A192;font-weight:650}
+      #svcFields{grid-column:1/-1;display:grid;gap:1rem}
+      #svcFields:empty{display:none}
+      .q-extra{border-top:1px dashed var(--line-light);padding-top:.8rem;margin-top:.2rem}
+      .q-extra summary{cursor:pointer;font-size:.92rem;font-weight:700;color:#F0A192}
+      .q-extra .field{margin-top:.9rem}
+      .q-step{grid-column:1/-1;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#F0A192;margin:.5rem 0 -.3rem}
+      .q-step:first-child{margin-top:0}
+
       /* ---------- Footer ---------- */
       footer{background:var(--dark);color:var(--paper);border-top:1px solid var(--line-light);padding:3.2rem 0 2rem}
       .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
@@ -1044,11 +1055,11 @@
           <div class="reveal">
             <p class="kicker on-dark">Cotización</p>
             <h2>Cuéntenos de su nave. Le respondemos con una propuesta por escrito.</h2>
-            <p class="lead">Llene el formulario y su solicitud llega directo a nuestro WhatsApp, ya ordenada. O si prefiere, contáctenos por el canal que le quede más cómodo:</p>
+            <p class="lead">Para cotizar por WhatsApp primero conteste este formulario: elija el servicio, responda lo básico y al enviar se abre WhatsApp con todo ya escrito, sin empezar desde cero. Si prefiere llamar o mandar un correo, aquí están:</p>
             <div class="contact-rows">
-              <a href="https://wa.me/523334464721" target="_blank" rel="noopener">
+              <a href="#cotizar">
                 <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="#22A95C"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 2 1.1 1 2 1.2 2.3 1.4.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg></span>
-                <span><small>WhatsApp</small>33 3446 4721</span>
+                <span><small>WhatsApp — al enviar el formulario</small>33 3446 4721</span>
               </a>
               <a href="tel:+523334464721">
                 <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ECE9E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
@@ -1062,39 +1073,51 @@
           </div>
           <div class="reveal">
             <form id="quoteForm" novalidate>
+              <p class="q-step">1 · Elige el servicio</p>
+              <div class="field full">
+                <label for="f-servicio">Servicio *</label>
+                <select id="f-servicio" name="servicio">
+                  <option>Construcción de naves industriales</option>
+                  <option>Mantenimiento de naves</option>
+                  <option>Colocación de pisos de concreto</option>
+                  <option>Levantamientos topográficos</option>
+                  <option>Urbanización</option>
+                  <option>Otro / no estoy seguro</option>
+                </select>
+              </div>
+              <p class="q-step">2 · Cuéntanos lo básico <span style="text-transform:none;letter-spacing:0;color:#C9C5B6;font-weight:400">— si no sabes un dato, déjalo vacío</span></p>
+              <div id="svcFields"></div>
+              <p class="q-step">3 · Tus datos</p>
               <div class="field">
                 <label for="f-nombre">Nombre *</label>
-                <input id="f-nombre" name="nombre" type="text" autocomplete="name" required placeholder="Su nombre" />
+                <input id="f-nombre" name="nombre" type="text" autocomplete="name" required placeholder="Ej. Juan Pérez" />
+              </div>
+              <div class="field">
+                <label for="f-telefono">Teléfono o WhatsApp *</label>
+                <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" required placeholder="33 0000 0000 (10 dígitos)" />
               </div>
               <div class="field">
                 <label for="f-empresa">Empresa</label>
                 <input id="f-empresa" name="empresa" type="text" autocomplete="organization" placeholder="Nombre de su empresa" />
               </div>
               <div class="field">
-                <label for="f-telefono">Teléfono o WhatsApp *</label>
-                <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" required placeholder="33 0000 0000" />
-              </div>
-              <div class="field">
-                <label for="f-servicio">Servicio</label>
-                <select id="f-servicio" name="servicio">
-                  <option>Construcción de naves industriales</option>
-                  <option>Urbanización</option>
-                  <option>Mantenimiento de naves</option>
-                  <option>Colocación de pisos de concreto</option>
-                  <option>Levantamientos topográficos</option>
-                  <option>Otro / no estoy seguro</option>
-                </select>
+                <label for="f-ubicacion">Ubicación de la obra</label>
+                <input id="f-ubicacion" name="ubicacion" type="text" placeholder="Ej. Parque industrial El Salto, El Salto" />
               </div>
               <div class="field full">
-                <label for="f-mensaje">Cuéntenos de su nave (opcional)</label>
-                <textarea id="f-mensaje" name="mensaje" placeholder="Metros aproximados, qué necesita y para cuándo."></textarea>
+                <label for="f-cuando">¿Para cuándo lo necesita?</label>
+                <input id="f-cuando" name="cuando" type="text" placeholder="Ej. En enero, lo antes posible, solo estoy cotizando" />
+              </div>
+              <div class="field full">
+                <label for="f-mensaje">Algo más que debamos saber (opcional)</label>
+                <textarea id="f-mensaje" name="mensaje" placeholder="Ej. El piso actual está quebrado en una esquina. Tip: las fotos ayudan mucho, mándelas por WhatsApp después de enviar esto."></textarea>
               </div>
               <div class="form-ok" id="formOk" role="status"></div>
               <div class="form-actions">
                 <button class="btn btn-wa" type="submit">Enviar por WhatsApp →</button>
                 <button class="btn btn-ghost-light" type="button" id="mailBtn">Enviar por correo</button>
               </div>
-              <p class="form-note">Al enviar por WhatsApp se abre la conversación con su solicitud ya escrita; usted decide si la manda. Sus datos solo se usan para responder su solicitud.</p>
+              <p class="form-note">Al enviar por WhatsApp se abre la conversación con su solicitud ya escrita y completa; usted decide si la manda. Te damos un rango preliminar el mismo día; la cotización formal sale después de la visita. Sus datos solo se usan para responder su solicitud.</p>
             </form>
           </div>
         </div>
@@ -1143,7 +1166,7 @@
       </div>
     </footer>
 
-    <a class="wa-float" href="https://wa.me/523334464721?text=Hola%20proyectos%20mbk%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20nave%20industrial." target="_blank" rel="noopener" aria-label="Escribir a proyectos mbk por WhatsApp">
+    <a class="wa-float" href="#cotizar" aria-label="Cotizar por WhatsApp: primero llene el formulario">
       <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 2 1.1 1 2 1.2 2.3 1.4.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
     </a>
 
@@ -1190,6 +1213,7 @@
               if (select.options[i].text === service) { select.selectedIndex = i; break; }
             }
           }
+          if (typeof renderSvc === 'function') renderSvc();
           document.getElementById('cotizar').scrollIntoView({behavior:'smooth'});
           setTimeout(function(){ document.getElementById('f-nombre').focus({preventScroll:true}); }, 650);
         }
@@ -1213,6 +1237,7 @@
             for (var i = 0; i < select.options.length; i++) {
               if (select.options[i].text === service) { select.selectedIndex = i; break; }
             }
+            if (typeof renderSvc === 'function') renderSvc();
           });
         });
 
@@ -1230,34 +1255,143 @@
           });
         });
 
-        /* Quote form -> WhatsApp / mailto */
+        /* Quote form: cotizador por servicio -> WhatsApp / mailto */
         var form = document.getElementById('quoteForm');
         var okBox = document.getElementById('formOk');
+        var svcFields = document.getElementById('svcFields');
+        /* Cada pregunta: etiqueta corta, explicacion simple con ejemplo, tipo, placeholder/opciones, nombre en el mensaje.
+           basic = visible de entrada (pocas, para no marear). extra = opcionales, escondidas. */
+        var QFIELDS = {
+         "Colocación de pisos de concreto": {
+          basic: [
+           ["m2piso","¿Cuántos m² de piso son?","Es el largo por el ancho del área. <b>Ejemplo:</b> 1,500 m² — si no sabes, un aproximado.","number","Ej. 1500","m² de piso"],
+           ["espesor","¿Qué espesor necesitas?","Es lo grueso del piso: más grueso, aguanta más carga. Si no sabes, elige “No sé”.","select",["15 cm","10 cm","20 cm","No sé"],"Espesor"],
+           ["uso","¿Para qué se va a usar?","Qué va a pasar encima del piso. <b>Ejemplo:</b> montacargas de 5 t y racks con tarimas.","text","Ej. Montacargas y racks","Uso"]
+          ],
+          extra: [
+           ["resistencia","Resistencia del concreto","Qué tan fuerte es la mezcla. <b>Ejemplo:</b> f'c 250 — si tu proyecto lo dice, cópialo tal cual.","text","Ej. f'c 250","Resistencia"],
+           ["acabado","Acabado","Cómo se ve la superficie al final.","select",["Pulido","Estampado","Texturizado","No sé"],"Acabado"],
+           ["demoler","¿Hay piso viejo que quitar?","Si hay que demoler y retirar el anterior, dinos cuántos m². <b>Ejemplo:</b> Sí, 800 m² / No, es terreno limpio.","text","Ej. No","Demoler piso anterior"],
+           ["libre","¿El área está libre o la nave está operando?","Si siguen trabajando ahí, lo planeamos por partes.","select",["Área libre","Nave operando"],"Área"]
+          ]
+         },
+         "Construcción de naves industriales": {
+          basic: [
+           ["m2nave","¿Cuántos m² de nave quieres?","Solo la nave, sin contar patio ni estacionamiento. <b>Ejemplo:</b> 2,000 m².","number","Ej. 2000","m² de nave"],
+           ["completa","¿La quieres completa o solo una parte?","Podemos hacerla de principio a fin, o solo la etapa que necesites.","select",["Completa, del trazo a la entrega","Solo una parte / etapa","No sé todavía"],"Alcance"],
+           ["altura","¿Qué altura libre necesitas?","Del piso al techo, por dentro. <b>Ejemplo:</b> 10 m — define qué racks o maquinaria caben.","text","Ej. 10 m","Altura libre"]
+          ],
+          extra: [
+           ["m2terreno","m² del terreno","Todo el terreno, no solo la nave. <b>Ejemplo:</b> 5,000 m².","number","Ej. 5000","m² de terreno"],
+           ["oficinas","Oficinas","Si lleva oficinas, cuántos m² y baños. <b>Ejemplo:</b> 120 m², 2 baños.","text","Ej. 120 m², 2 baños","Oficinas"],
+           ["andenes","Andenes y rampas","El andén es donde el tráiler se pega para cargar y descargar. <b>Ejemplo:</b> 3 andenes, 1 rampa.","text","Ej. 3 andenes, 1 rampa","Andenes y rampas"],
+           ["parte","Si es solo una parte, ¿cuál?","<b>Ejemplo:</b> solo la estructura, solo los pisos, solo la cimentación, solo la cubierta.","text","Ej. Solo los pisos","Parte que necesita"],
+           ["piso","¿El piso va incluido?","","select",["Incluido","Aparte","No sé"],"Piso"],
+           ["kva","Capacidad eléctrica (KVA)","La potencia que va a consumir la nave. <b>Ejemplo:</b> 150 KVA — si no sabes, déjalo vacío.","text","Ej. 150 KVA","KVA"],
+           ["licencias","¿Quién tramita las licencias?","","select",["proyectos mbk","Yo (el cliente)","No sé"],"Licencias"]
+          ]
+         },
+         "Mantenimiento de naves": {
+          basic: [
+           ["elemento","¿Qué hay que reparar o revisar?","","select",["Cubierta","Canalones","Piso y juntas","Pintura","Plomería","Eléctrica","Estructura","Otro"],"Elemento"],
+           ["medida","¿De qué tamaño es el problema?","Un aproximado basta. <b>Ejemplo:</b> 300 m² de cubierta, o 20 ml de canalón.","text","Ej. 300 m² de cubierta","Medida"],
+           ["operacion","¿La nave está trabajando o está vacía?","Si está en operación, trabajamos sin parar tu planta.","select",["En operación","Vacía"],"Nave"]
+          ],
+          extra: [
+           ["tipoM","¿Es de una vez o preventivo?","Correctivo = reparar lo que ya falló. Preventivo = revisiones programadas para que no falle.","select",["Correctivo, de una vez","Preventivo, con visitas programadas"],"Tipo"],
+           ["alturaM","¿A qué altura se trabaja?","<b>Ejemplo:</b> 8 m — nos dice qué equipo llevar.","text","Ej. 8 m","Altura"]
+          ]
+         },
+         "Urbanización": {
+          basic: [
+           ["m2tot","¿Cuántos m² tiene el terreno en total?","<b>Ejemplo:</b> 10,000 m² (una hectárea).","number","Ej. 10000","m² totales"],
+           ["vialidades","Calles internas","Cuántos metros o m², y de qué material. <b>Ejemplo:</b> 800 ml, de concreto.","text","Ej. 800 ml, concreto","Vialidades"],
+           ["plataforma","Plataforma nivelada","El área plana y lista para construir. Dinos m² y si hay que cortar o rellenar tierra. <b>Ejemplo:</b> 6,000 m², con relleno.","text","Ej. 6000 m², relleno","Plataforma"]
+          ],
+          extra: [
+           ["drenaje","Drenaje y agua","En metros lineales. <b>Ejemplo:</b> 300 ml.","text","Ej. 300 ml","Drenaje y agua"],
+           ["electrif","Electrificación","Si incluye subestación y de cuántos KVA. <b>Ejemplo:</b> Sí, 225 KVA.","text","Ej. Sí, 225 KVA","Electrificación"],
+           ["barda","Barda perimetral","En metros lineales, todo el contorno. <b>Ejemplo:</b> 400 ml.","text","Ej. 400 ml","Barda"]
+          ]
+         },
+         "Levantamientos topográficos": {
+          basic: [
+           ["tipoT","¿Qué trabajo necesitas?","Levantamiento = medir el terreno tal como está. Trazo = marcar en el terreno lo que dice el plano.","select",["Levantamiento","Trazo","Replanteo","Nivelación","No sé"],"Tipo de trabajo"],
+           ["m2t","¿Qué tamaño tiene el terreno?","En m² o hectáreas. <b>Ejemplo:</b> 2.5 hectáreas.","text","Ej. 2.5 ha","Tamaño"],
+           ["entregable","¿Qué necesitas que te entreguemos?","<b>Ejemplo:</b> plano con curvas de nivel, solo coordenadas, archivo para el arquitecto.","text","Ej. Plano con curvas de nivel","Entregable"]
+          ],
+          extra: [
+           ["acceso","¿Cómo está el terreno?","Si se puede entrar fácil y si tiene vegetación o construcciones. <b>Ejemplo:</b> acceso libre, sin vegetación.","text","Ej. Acceso libre","Acceso"],
+           ["urgencia","¿Qué tan urgente es?","","select",["Normal","Urgente"],"Urgencia"]
+          ]
+         }
+        };
+        function qField(f){
+          var wrap = document.createElement('div'); wrap.className = 'field full';
+          var l = document.createElement('label'); l.textContent = f[1]; wrap.appendChild(l);
+          if (f[2]) { var h = document.createElement('p'); h.className = 'q-hint'; h.innerHTML = f[2]; wrap.appendChild(h); }
+          var el;
+          if (f[3] === 'select') {
+            el = document.createElement('select');
+            var blank = document.createElement('option'); blank.value = ''; blank.textContent = 'Elige una opción'; el.appendChild(blank);
+            f[4].forEach(function(o){ var op = document.createElement('option'); op.textContent = o; el.appendChild(op); });
+          } else {
+            el = document.createElement('input'); el.type = f[3]; if (f[4]) el.placeholder = f[4];
+          }
+          el.id = 'q-' + f[0]; el.setAttribute('data-qmsg', f[f.length - 1]);
+          wrap.appendChild(el);
+          return wrap;
+        }
+        function renderSvc(){
+          svcFields.innerHTML = '';
+          var spec = QFIELDS[select.value];
+          if (!spec) return;
+          spec.basic.forEach(function(f){ svcFields.appendChild(qField(f)); });
+          if (spec.extra && spec.extra.length) {
+            var det = document.createElement('details'); det.className = 'q-extra';
+            var sum = document.createElement('summary'); sum.textContent = 'Si sabes estos datos, ayudan (opcional)'; det.appendChild(sum);
+            spec.extra.forEach(function(f){ det.appendChild(qField(f)); });
+            svcFields.appendChild(det);
+          }
+        }
+        select.addEventListener('change', renderSvc);
+        renderSvc();
         function formData(){
-          return {
+          var d = {
             nombre: document.getElementById('f-nombre').value.trim(),
             empresa: document.getElementById('f-empresa').value.trim(),
             telefono: document.getElementById('f-telefono').value.trim(),
             servicio: select.value,
-            mensaje: document.getElementById('f-mensaje').value.trim()
+            ubicacion: document.getElementById('f-ubicacion').value.trim(),
+            cuando: document.getElementById('f-cuando').value.trim(),
+            mensaje: document.getElementById('f-mensaje').value.trim(),
+            detalles: []
           };
+          svcFields.querySelectorAll('[data-qmsg]').forEach(function(el){
+            if (el.value.trim()) d.detalles.push([el.getAttribute('data-qmsg'), el.value.trim()]);
+          });
+          return d;
         }
         function valid(d){
-          if (!d.nombre || !d.telefono) {
+          var tel = d.telefono.replace(/\D/g, '');
+          if (!d.nombre || tel.length !== 10) {
             okBox.className = 'form-ok show';
             okBox.style.background = '#4a2323'; okBox.style.borderColor = '#7c3a3a'; okBox.style.color = '#F3D3D3';
-            okBox.textContent = 'Faltan datos: escriba su nombre y un teléfono o WhatsApp para poder responderle.';
+            okBox.textContent = 'Faltan datos: escriba su nombre y un teléfono o WhatsApp de 10 dígitos para poder responderle.';
             return false;
           }
           return true;
         }
         function message(d){
           var lines = ['Hola proyectos mbk, quiero cotizar un servicio.', '',
+            'Servicio: ' + d.servicio,
             'Nombre: ' + d.nombre];
           if (d.empresa) lines.push('Empresa: ' + d.empresa);
           lines.push('Teléfono: ' + d.telefono);
-          lines.push('Servicio: ' + d.servicio);
-          if (d.mensaje) lines.push('Sobre mi nave: ' + d.mensaje);
+          d.detalles.forEach(function(pair){ lines.push(pair[0] + ': ' + pair[1]); });
+          if (d.ubicacion) lines.push('Ubicación: ' + d.ubicacion);
+          if (d.cuando) lines.push('Para cuándo: ' + d.cuando);
+          if (d.mensaje) lines.push('Algo más: ' + d.mensaje);
           return lines.join('\n');
         }
         form.addEventListener('submit', function(e){
