@@ -1326,6 +1326,15 @@
           ]
          }
         };
+        /* Ejemplo del campo "Algo mas" segun el servicio elegido */
+        var QEJEMPLO = {
+         "Construcción de naves industriales": "Ej. El terreno ya está plano, la nave es para rentarla y la necesito lista en 8 meses",
+         "Mantenimiento de naves": "Ej. La gotera cae sobre el área de producción y solo se puede trabajar el fin de semana. Tip: una foto del daño ayuda mucho, mándela por WhatsApp después de enviar esto",
+         "Colocación de pisos de concreto": "Ej. El piso actual está quebrado en una esquina y los montacargas entran todo el día. Tip: una foto del piso ayuda mucho, mándela por WhatsApp después de enviar esto",
+         "Levantamientos topográficos": "Ej. El terreno tiene barda, el acceso es por la calle de atrás y necesito el plano esta semana",
+         "Urbanización": "Ej. Ya tengo el uso de suelo aprobado y quiero empezar por las vialidades",
+         "Otro / no estoy seguro": "Ej. Cuéntenos qué pasa con su nave o terreno y le decimos por dónde empezar"
+        };
         function qField(f){
           var wrap = document.createElement('div'); wrap.className = 'field full';
           var l = document.createElement('label'); l.textContent = f[1]; wrap.appendChild(l);
@@ -1344,6 +1353,8 @@
         }
         function renderSvc(){
           svcFields.innerHTML = '';
+          var msgEl = document.getElementById('f-mensaje');
+          if (msgEl && QEJEMPLO[select.value]) msgEl.placeholder = QEJEMPLO[select.value];
           var spec = QFIELDS[select.value];
           if (!spec) return;
           spec.basic.forEach(function(f){ svcFields.appendChild(qField(f)); });
