@@ -1,0 +1,35 @@
+name: Actualiza index
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualiza-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar y publicar index.html
+        run: |
+          set -euo pipefail
+          test -f mbk-sitio-con-cotizador.html
+          SIZE=$(stat -c%s mbk-sitio-con-cotizador.html)
+          echo "Tamano temporal: $SIZE"
+          test "$SIZE" -eq 10903976
+          grep -q "QEJEMPLO" mbk-sitio-con-cotizador.html
+          grep -q "svcFields" mbk-sitio-con-cotizador.html
+          if grep -iq "queretaro" mbk-sitio-con-cotizador.html; then echo "Se encontro queretaro" >&2; exit 1; fi
+          cp mbk-sitio-con-cotizador.html index.html
+          SIZE2=$(stat -c%s index.html)
+          echo "Tamano index.html: $SIZE2"
+          test "$SIZE2" -eq 10903976
+          rm mbk-sitio-con-cotizador.html
+          rm .github/workflows/actualiza-index.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Cotizador: ejemplo de Algo mas segun el servicio elegido"
+          git push
