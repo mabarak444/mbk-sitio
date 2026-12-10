@@ -1,0 +1,40 @@
+name: Actualiza index
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualiza-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar archivo temporal
+        run: |
+          set -e
+          SIZE=$(stat -c%s mbk-sitio-con-cotizador.html)
+          echo "Tamano: $SIZE"
+          test "$SIZE" = "10902793"
+          grep -q "svcFields" mbk-sitio-con-cotizador.html
+          if grep -qi "queretaro" mbk-sitio-con-cotizador.html; then
+            echo "El archivo contiene queretaro"
+            exit 1
+          fi
+      - name: Copiar sobre index.html y limpiar archivos temporales
+        run: |
+          set -e
+          cp mbk-sitio-con-cotizador.html index.html
+          test "$(stat -c%s index.html)" = "10902793"
+          rm mbk-sitio-con-cotizador.html
+          rm .github/workflows/actualiza-index.yml
+      - name: Hacer commit del nuevo index.html
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Integra cotizador por servicio: WhatsApp solo tras llenar el formulario"
+          git push
