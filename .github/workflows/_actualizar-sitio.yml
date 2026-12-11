@@ -1,0 +1,27 @@
+name: Actualizar sitio temporal
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copiar nuevo index y verificar
+        run: |
+          set -e
+          test -f mbk-sitio-index.html
+          cp mbk-sitio-index.html index.html
+          if grep -qi "3446" index.html; then echo "ERROR: old phone 3446 found"; exit 1; fi
+          if grep -qi "queretaro" index.html; then echo "ERROR: queretaro found"; exit 1; fi
+          grep -q "33 5112 3804" index.html
+          ls -l index.html mbk-sitio-index.html
+          rm mbk-sitio-index.html
+          rm .github/workflows/_actualizar-sitio.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Actualiza sitio: telefono nuevo 33 5112 3804"
+          git push
